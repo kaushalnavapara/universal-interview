@@ -317,10 +317,10 @@ function App() {
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8">
           <button onClick={handleClear} className="flex items-center gap-3 text-left">
             <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-indigo-600 text-2xl shadow-lg shadow-indigo-200">
-              🎓
+              🧠
             </div>
             <div>
-              <h1 className="text-lg font-extrabold tracking-tight">DevPrep Academy</h1>
+              <h1 className="text-lg font-extrabold tracking-tight">PrepMind AI</h1>
               <p className="text-[11px] font-medium tracking-wide text-slate-500">UNIVERSAL INTERVIEW PREPARATION</p>
             </div>
           </button>
@@ -334,29 +334,36 @@ function App() {
       <div className="mx-auto max-w-7xl px-5 py-8 sm:px-8 sm:py-12">
         {!hasSearched && (
           <>
-            <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-950 via-indigo-950 to-indigo-800 px-6 py-12 text-white shadow-xl sm:px-12 sm:py-16">
-              <div className="absolute -right-20 -top-32 h-96 w-96 rounded-full bg-indigo-400/20 blur-3xl" />
-              <div className="absolute -bottom-40 left-1/3 h-80 w-80 rounded-full bg-purple-400/20 blur-3xl" />
-              <div className="relative max-w-3xl">
-                <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold text-indigo-100">
-                  ✨ Your AI-powered technical interview partner
-                </span>
-                <h2 className="mt-6 text-4xl font-black leading-tight tracking-tight sm:text-6xl">
-                  Master Any Tech.
-                  <span className="block text-indigo-300">Crack Every Interview.</span>
-                </h2>
-                <p className="mt-5 max-w-2xl text-sm leading-7 text-indigo-100 sm:text-base">
-                  Learn, practice and prepare for technical interviews across any programming language, framework or technology platform.
-                </p>
-                <div className="mt-8 flex flex-wrap gap-3 text-xs font-semibold text-indigo-100">
-                  <span className="rounded-full bg-white/10 px-4 py-2">🌍 3 Languages</span>
-                  <span className="rounded-full bg-white/10 px-4 py-2">⚡ 20+ Technologies</span>
-                  <span className="rounded-full bg-white/10 px-4 py-2">🤖 Gemini AI</span>
+            <section className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-slate-950 via-indigo-950 to-violet-900 px-6 py-8 text-white shadow-lg sm:px-9 sm:py-10">
+              <div className="pointer-events-none absolute -right-16 -top-24 h-64 w-64 rounded-full bg-indigo-400/20 blur-3xl" />
+              <div className="pointer-events-none absolute bottom-0 right-1/3 h-40 w-40 rounded-full bg-purple-500/10 blur-3xl" />
+              <div className="relative flex flex-col justify-between gap-6 md:flex-row md:items-center">
+                <div className="max-w-2xl">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-[11px] font-semibold text-indigo-100">
+                    <span className="h-2 w-2 rounded-full bg-emerald-400" />
+                    AI-POWERED INTERVIEW PREPARATION
+                  </span>
+                  <h2 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">
+                    Prepare Smarter.
+                    <span className="text-indigo-300"> Interview Better.</span>
+                  </h2>
+                  <p className="mt-3 max-w-xl text-sm leading-6 text-indigo-100">
+                    Explore 20+ technologies, learn in 33 languages and prepare at your own level — from beginner to advanced.
+                  </p>
+                </div>
+                <div className="relative flex shrink-0 flex-col items-start gap-3 sm:flex-row sm:items-center md:flex-col md:items-start">
+                  <button
+                    onClick={() => document.getElementById('technology-selection')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+                    className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-indigo-950 shadow-md transition hover:-translate-y-0.5 hover:bg-indigo-50"
+                  >
+                    Start Preparing <span className="text-lg">→</span>
+                  </button>
+                  <span className="text-xs font-medium text-indigo-200">✨ Created by Kaushal Patel · Powered by Gemini AI</span>
                 </div>
               </div>
             </section>
 
-            <section className="mt-10">
+            <section id="technology-selection" className="mt-10 scroll-mt-8">
               <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
                 <div>
                   <p className="text-xs font-bold uppercase tracking-widest text-indigo-600">Step 01</p>
@@ -520,7 +527,7 @@ function App() {
 
               <div className="mt-6">
                 <p className="mb-3 text-xs font-bold uppercase tracking-wider text-slate-400">
-                  Popular {selectedPlatform.name} Interview Topics
+                  Popular {isOtherTechnology && customTechnology.trim() ? customTechnology.trim() : selectedPlatform.name} Interview Topics
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {getPlatformTopics(platform).map((item) => (
