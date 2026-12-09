@@ -3,6 +3,6 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
-  plugins: [react(),tailwindcss()],
-  base: '/magento-interview-academy/',
+  plugins: [react(), tailwindcss()],
+  base: '/',
 })
