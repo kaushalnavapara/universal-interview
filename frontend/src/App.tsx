@@ -641,9 +641,13 @@ function App() {
           </section>
         )}
 
-        <footer className="mt-12 border-t border-slate-200 py-6 text-center">
-          <p className="text-sm font-bold text-slate-600">DevPrep Academy</p>
-          <p className="mt-1 text-xs text-slate-400">Learn smarter. Prepare better. Build your future.</p>
+        <footer className="mt-12 border-t border-slate-200 py-8 text-center">
+          <div className="flex items-center justify-center gap-2">
+            <span className="text-2xl">🧠</span>
+            <p className="text-base font-extrabold tracking-tight text-slate-800">PrepMind AI</p>
+          </div>
+          <p className="mt-2 text-sm font-medium text-slate-500">Learn smarter. Prepare better. Build your future.</p>
+          <p className="mt-3 text-xs font-medium text-slate-400">✨ Created by Kaushal Patel · Powered by Gemini AI</p>
         </footer>
       </div>
     </main>
